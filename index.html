@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Queen | Nupur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --deep-red: #4a0404;
+            --emerald: #0b1d0b;
+            --glass: rgba(255, 255, 255, 0.05);
+            --cream-white: #fffaf0;
+        }
+
+        * { box-sizing: border-box; transition: all 0.4s ease; }
+        body, html { 
+            margin: 0; padding: 0; width: 100%; height: 100%; 
+            font-family: 'Montserrat', sans-serif; background: #000; color: white;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 700; letter-spacing: 1px; }
+
+        section {
+            display: none; min-height: 100vh; width: 100%;
+            flex-direction: column; align-items: center; justify-content: center;
+            padding: 40px 20px; text-align: center;
+        }
+        section.active { display: flex; animation: fadeIn 1s forwards; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1000; }
+        .flake { position: absolute; color: white; animation: fall linear infinite; }
+        @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
+
+        /* Gift Wall */
+        .gift-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 15px; width: 95%; max-width: 1100px; margin-top: 30px;
+        }
+        .gift-card {
+            background: var(--glass); border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 20px 10px; border-radius: 12px; cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+        .gift-card:hover { border-color: var(--gold); transform: scale(1.05); background: rgba(212, 175, 55, 0.1); }
+        .gift-number { font-size: 0.6rem; color: var(--gold); letter-spacing: 1px; margin-top: 8px; text-transform: uppercase;}
+
+        /* Flip Card */
+        .flip-card-container {
+            background-color: transparent; width: 90%; max-width: 350px; height: 500px;
+            perspective: 1000px; margin: 30px auto; cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative; width: 100%; height: 100%; text-align: center;
+            transition: transform 0.8s; transform-style: preserve-3d;
+            border-radius: 15px; box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        .flip-card-container.flipped .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back {
+            position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+            border-radius: 15px; display: flex; flex-direction: column; align-items: center;
+            padding: 25px; border: 3px solid var(--gold); background: var(--cream-white); color: #333;
+        }
+        .flip-card-front { justify-content: center; color: var(--deep-red); }
+        .flip-card-back { transform: rotateY(180deg); justify-content: flex-start; }
+        .flip-card-back img { width: 100%; height: 280px; object-fit: cover; border-radius: 10px; margin-bottom: 20px; border: 1px solid #ddd; }
+
+        /* Gallery */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; width: 95%; }
+        .photo-frame { height: 350px; border: 1px solid var(--gold); border-radius: 4px; overflow: hidden; position: relative; }
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Buttons */
+        .btn-gold {
+            background: none; border: 1px solid var(--gold); color: var(--gold);
+            padding: 14px 30px; letter-spacing: 2px; text-transform: uppercase;
+            cursor: pointer; margin: 10px; font-size: 0.8rem; font-weight: 600;
+        }
+        .btn-gold:hover { background: var(--gold); color: #000; box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+        
+        @media (max-width: 600px) { .gift-grid { grid-template-columns: repeat(3, 1fr); } }
+    </style>
+</head>
+<body>
+
+    <div id="particles"></div>
+
+    <section id="welcome" class="active" style="background: radial-gradient(circle, var(--deep-red), #000);">
+        <h1 style="font-size: 3rem; color: var(--gold); margin-bottom: 0;">Merry Christmas</h1>
+        <h2 style="margin-top: 0; font-weight: 300; letter-spacing: 3px;">MY EVERYTHING, NUPUR</h2>
+        <button class="btn-gold" onclick="showPage('wall')">Enter Your Heart</button>
+    </section>
+
+    <section id="wall" style="background: linear-gradient(to bottom, #000, var(--emerald), #000);">
+        <h2 style="color: var(--gold);">The Christmas Vault</h2>
+        <div class="gift-grid" id="main-grid"></div>
+        <div style="margin-top: 50px;">
+            <button class="btn-gold" onclick="showPage('gallery')">Beauty Gallery</button>
+            <button class="btn-gold" style="border-color: #ff4d6d; color: #ff4d6d;" onclick="showPage('final')">The Final Secret Gift</button>
+        </div>
+    </section>
+
+    <section id="reveal" style="background: #110101;">
+        <h2 style="color: var(--gold);">Unwrap Your Love</h2>
+        <div class="flip-card-container" id="reveal-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <h3 style="margin-bottom: 20px;">A Gift For Nupur</h3>
+                    <div style="font-size: 4rem;">💝</div>
+                    <p style="margin-top: 20px; font-size: 0.9rem; letter-spacing: 2px;">TAP TO FLIP</p>
+                </div>
+                <div class="flip-card-back">
+                    <img id="reveal-img" src="" alt="Nupur">
+                    <p id="reveal-text" style="font-weight: 600; margin-bottom: 10px; font-size: 1rem;"></p>
+                    <p id="reveal-pickup" style="font-style: italic; color: var(--deep-red); font-size: 0.9rem;"></p>
+                </div>
+            </div>
+        </div>
+        <button class="btn-gold" style="margin-top: 30px;" onclick="showPage('wall')">Back to Gifts</button>
+    </section>
+
+    <section id="gallery" style="background: #000;">
+        <h1 style="color: var(--gold);">The Gallery of Grace</h1>
+        <div class="gallery-grid" id="gallery-container"></div>
+        <button class="btn-gold" style="margin-top: 40px;" onclick="showPage('wall')">Back</button>
+    </section>
+
+    <section id="final">
+        <img src="51.jpg" style="width: 220px; height: 220px; border-radius: 50%; border: 3px solid var(--gold); object-fit: cover; margin-bottom: 25px;">
+        <div style="max-width: 750px; background: var(--glass); padding: 40px; border-radius: 15px; border: 1px solid var(--gold); line-height: 1.8; text-align: left;">
+            <p style="font-size: 1.1rem;">
+                Nupur, as we step into this New Year, I want you to know that my love for you grows deeper with every heartbeat. 
+                You are my home, my peace, and my greatest adventure...
+                <br><br>
+                <span style="color: var(--gold); font-family: 'Playfair Display'; font-size: 2rem;">Forever Yours, Harshit</span>
+            </p>
+            <div style="text-align: center; margin-top: 30px;">
+                 <button class="btn-gold" onclick="showPage('hindi-msg')">Dil Se - Read in Hindi</button>
+            </div>
+        </div>
+        <button class="btn-gold" style="margin-top: 30px;" onclick="showPage('welcome')">Back to Start</button>
+    </section>
+
+    <section id="hindi-msg" style="background: linear-gradient(to bottom, #1a0101, #000);">
+        <h1 style="color: var(--gold);">Mere maan ki baate </h1>
+        <div style="max-width: 750px; background: var(--glass); padding: 40px; border-radius: 15px; border: 1px solid var(--gold); line-height: 2.2; text-align: center;">
+            <p style="font-size: 1.3rem; font-weight: 300;">
+                hahahahahaha dhek jitna abhi tak likha tha soch soch ke with help of chat gpt likha tha par ab joh likh rha hu woh pata nahi kyu likh rha hu asie hi likh rha hu bas aur kya bolu dhek i love you sooooooo much bas ajj apna ahkri din hai baat karne ka toh acha nahi lag rha par thik hai padhai bhi toh karni hai aur kal scool mai milte hai (yaad rakhna joh baat hui thi games period ki) aur baki kya bolu yeh maine raat mai banaya tha kyuki maza aa rha tha aur tune apni photo nahi bheji warna aur photo lagata aur gift rakhta par thik hai bakii kya bolu i love you soooooo much nupur darling itna pyaar aata haina tere pe kya batau bas teri yaad bohot ayegi 2 mahino mai par thik hai apni photo bhej diya karna hafte mai kabhi kabhi thik hai aur vn toh yaad haina bhejdiya karna warna soo nahi paunga aur bohot jada likh diya par thik hai sun aur i love you soooooo muchh thik hai mwahhhh kal kar bhi dunga nahi nahi chorodo nahi karunga uncomfortable thodi na karna hai tu karna aur sorry iss saal jitna maine hurt kiya hai uske liye i am sooooo sorry maaf karna baki agle saal se sab chizo ka dhiyaan rakhunga aur bas bohot likh diya i love you sooooo much nuppur darling my everything ;)
+                <br><br>
+                Tera Aasihq
+            </p>
+        </div>
+        <button class="btn-gold" style="margin-top: 40px;" onclick="showPage('final')">Back</button>
+    </section>
+
+    <script>
+        const romanceData = [
+            { n: "Your smile is my favorite holiday light.", p: "Are you a snowflake? Because I've fallen for you." },
+            { n: "The most beautiful woman in my world.", p: "You're the star on top of my life's tree." },
+            { n: "I love our life together.", p: "Can I keep you forever? You're my favorite gift." },
+            { n: "You are my peace and my home.", p: "You make my heart jingle every time you walk in." },
+            { n: "Everything is better when I'm with you.", p: "You melt my heart like hot cocoa on a winter night." }
+        ];
+
+        const grid = document.getElementById('main-grid');
+        for(let i=1; i<=50; i++) {
+            const card = document.createElement('div');
+            card.className = 'gift-card';
+            card.innerHTML = `<div style="font-size: 2rem;">🎁</div><div class="gift-number">GIFT ${i}</div>`;
+            card.onclick = () => {
+                const data = romanceData[(i-1) % romanceData.length];
+                document.getElementById('reveal-img').src = `${i}.jpg`;
+                document.getElementById('reveal-text').innerText = data.n;
+                document.getElementById('reveal-pickup').innerText = data.p;
+                document.getElementById('reveal-card').classList.remove('flipped');
+                showPage('reveal');
+            };
+            grid.appendChild(card);
+        }
+
+        const gall = document.getElementById('gallery-container');
+        for(let i=1; i<=50; i++) {
+            const frame = document.createElement('div');
+            frame.className = 'photo-frame';
+            frame.innerHTML = `<img src="${i}.jpg">`;
+            gall.appendChild(frame);
+        }
+
+        function showPage(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        const particles = document.getElementById('particles');
+        for(let i=0; i<60; i++) {
+            const f = document.createElement('div');
+            f.className = 'flake';
+            f.innerHTML = i % 2 == 0 ? '❄' : '✨';
+            f.style.left = Math.random() * 100 + 'vw';
+            f.style.top = '-20px';
+            f.style.opacity = Math.random();
+            f.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            f.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            particles.appendChild(f);
+        }
+    </script>
+</body>
+</html>
